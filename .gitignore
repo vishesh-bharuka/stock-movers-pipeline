@@ -1,0 +1,46 @@
+# ========================
+# Terraform
+# ========================
+terraform/.terraform/
+terraform/*.tfstate
+terraform/*.tfstate.backup
+terraform/.terraform.lock.hcl
+terraform/*.tfplan
+
+# ========================
+# Secrets & Environment
+# ========================
+.env
+*.env
+terraform.tfvars
+
+# ========================
+# Python
+# ========================
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.venv/
+venv/
+
+# ========================
+# Lambda packaging
+# ========================
+lambdas/ingestion/package/
+lambdas/api/package/
+*.zip
+
+# ========================
+# OS files
+# ========================
+.DS_Store
+Thumbs.db
+
+# ========================
+# IDE
+# ========================
+.vscode/
+.idea/
+*.swp
+*.swo
