@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stock Movers Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <h1>Stock Movers</h1>
+                <p class="subtitle">Daily top mover from the TRE Watchlist</p>
+            </div>
+            <div class="watchlist-badge">
+                <span>Tracking:</span>
+                <div class="tickers">
+                    <span class="ticker-chip">AAPL</span>
+                    <span class="ticker-chip">MSFT</span>
+                    <span class="ticker-chip">GOOGL</span>
+                    <span class="ticker-chip">AMZN</span>
+                    <span class="ticker-chip">TSLA</span>
+                    <span class="ticker-chip">NVDA</span>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <!-- Chart Section -->
+            <section class="chart-section">
+                <h2>7-Day Movement</h2>
+                <div class="chart-container">
+                    <canvas id="moversChart"></canvas>
+                </div>
+            </section>
+
+            <!-- Cards Section -->
+            <section class="cards-section">
+                <h2>Top Movers History</h2>
+                <div id="loading" class="loading">
+                    <div class="spinner"></div>
+                    <p>Fetching market data...</p>
+                </div>
+                <div id="error" class="error" style="display: none;">
+                    <p>Failed to load data. Please try again later.</p>
+                </div>
+                <div id="cards-container" class="cards-container"></div>
+            </section>
+        </main>
+
+        <footer>
+            <p>Data sourced from <a href="https://polygon.io" target="_blank">Polygon.io</a> · Built with AWS Lambda, DynamoDB & S3</p>
+        </footer>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

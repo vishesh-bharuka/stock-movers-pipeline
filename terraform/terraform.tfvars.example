@@ -1,0 +1,5 @@
+# Copy this file to terraform.tfvars and fill in your values
+# terraform.tfvars is in .gitignore and will NOT be committed
+
+aws_region      = "us-east-1"
+polygon_api_key = "YOUR_POLYGON_API_KEY_HERE"

@@ -1,0 +1,283 @@
+/* -------------------------------------------------------
+   Stock Movers Dashboard — Styles
+   ------------------------------------------------------- */
+
+   :root {
+    --color-gain: #10b981;
+    --color-gain-bg: #ecfdf5;
+    --color-loss: #ef4444;
+    --color-loss-bg: #fef2f2;
+    --color-bg: #f8fafc;
+    --color-surface: #ffffff;
+    --color-text: #1e293b;
+    --color-text-secondary: #64748b;
+    --color-border: #e2e8f0;
+    --color-accent: #3b82f6;
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+    --radius: 12px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem;
+}
+
+/* -------------------------------------------------------
+   Header
+   ------------------------------------------------------- */
+
+header {
+    text-align: center;
+    margin-bottom: 2.5rem;
+}
+
+h1 {
+    font-size: 2.25rem;
+    font-weight: 700;
+    color: var(--color-text);
+    letter-spacing: -0.025em;
+}
+
+.subtitle {
+    color: var(--color-text-secondary);
+    font-size: 1.05rem;
+    margin-top: 0.25rem;
+}
+
+.watchlist-badge {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+    flex-wrap: wrap;
+}
+
+.watchlist-badge > span {
+    color: var(--color-text-secondary);
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+.tickers {
+    display: flex;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.ticker-chip {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    padding: 0.2rem 0.6rem;
+    border-radius: 6px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--color-accent);
+    letter-spacing: 0.025em;
+}
+
+/* -------------------------------------------------------
+   Chart
+   ------------------------------------------------------- */
+
+.chart-section {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+    box-shadow: var(--shadow-sm);
+}
+
+.chart-section h2 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    color: var(--color-text);
+}
+
+.chart-container {
+    position: relative;
+    height: 260px;
+}
+
+/* -------------------------------------------------------
+   Cards
+   ------------------------------------------------------- */
+
+.cards-section h2 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    color: var(--color-text);
+}
+
+.cards-container {
+    display: grid;
+    gap: 0.75rem;
+}
+
+.card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    padding: 1.25rem 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: var(--shadow-sm);
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.card:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-1px);
+}
+
+.card-left {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.card-date {
+    font-size: 0.82rem;
+    color: var(--color-text-secondary);
+    font-weight: 500;
+    min-width: 90px;
+}
+
+.card-ticker {
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: 0.025em;
+}
+
+.card-right {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.card-price {
+    font-size: 0.9rem;
+    color: var(--color-text-secondary);
+    font-weight: 500;
+    text-align: right;
+}
+
+.card-change {
+    font-size: 1rem;
+    font-weight: 700;
+    padding: 0.3rem 0.8rem;
+    border-radius: 8px;
+    min-width: 85px;
+    text-align: center;
+}
+
+.card-change.gain {
+    color: var(--color-gain);
+    background: var(--color-gain-bg);
+}
+
+.card-change.loss {
+    color: var(--color-loss);
+    background: var(--color-loss-bg);
+}
+
+/* -------------------------------------------------------
+   Loading & Error States
+   ------------------------------------------------------- */
+
+.loading {
+    text-align: center;
+    padding: 3rem;
+    color: var(--color-text-secondary);
+}
+
+.spinner {
+    width: 36px;
+    height: 36px;
+    border: 3px solid var(--color-border);
+    border-top-color: var(--color-accent);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    margin: 0 auto 1rem;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.error {
+    text-align: center;
+    padding: 2rem;
+    color: var(--color-loss);
+    background: var(--color-loss-bg);
+    border-radius: var(--radius);
+}
+
+/* -------------------------------------------------------
+   Footer
+   ------------------------------------------------------- */
+
+footer {
+    text-align: center;
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--color-border);
+    color: var(--color-text-secondary);
+    font-size: 0.82rem;
+}
+
+footer a {
+    color: var(--color-accent);
+    text-decoration: none;
+}
+
+footer a:hover {
+    text-decoration: underline;
+}
+
+/* -------------------------------------------------------
+   Responsive
+   ------------------------------------------------------- */
+
+@media (max-width: 640px) {
+    h1 {
+        font-size: 1.75rem;
+    }
+
+    .card {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.75rem;
+    }
+
+    .card-right {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .chart-container {
+        height: 200px;
+    }
+}
