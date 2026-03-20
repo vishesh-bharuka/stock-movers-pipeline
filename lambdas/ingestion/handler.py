@@ -51,11 +51,12 @@ def get_api_key():
 
 def fetch_stock_data(ticker, api_key, date_str):
     """
-    Fetch daily open/close data for a single ticker from Polygon.io.
+    Fetch previous day's aggregate data for a single ticker from Polygon.io.
+    Uses the /prev endpoint which is reliably available on the free tier.
     Implements retry logic for transient failures and rate limits.
     """
     url = (
-        f"https://api.polygon.io/v1/open-close/{ticker}/{date_str}"
+        f"https://api.polygon.io/v2/aggs/ticker/{ticker}/prev"
         f"?adjusted=true&apiKey={api_key}"
     )
 
@@ -66,19 +67,28 @@ def fetch_stock_data(ticker, api_key, date_str):
             with urlopen(req, timeout=10) as response:
                 data = json.loads(response.read().decode())
 
-            if data.get("status") == "NOT_FOUND":
-                logger.warning(f"No data found for {ticker} on {date_str}")
+            if data.get("status") != "OK" or data.get("resultsCount", 0) == 0:
+                logger.warning(f"No data found for {ticker}")
                 return None
 
-            return data
+            result = data["results"][0]
+            return {
+                "open": result.get("o", 0),
+                "close": result.get("c", 0),
+            }
 
         except HTTPError as e:
             if e.code == 429:
                 wait_time = RETRY_DELAY_SECONDS * attempt
                 logger.warning(f"Rate limited on {ticker}. Waiting {wait_time}s...")
                 time.sleep(wait_time)
+            elif e.code == 403:
+                logger.error(f"Forbidden (403) fetching {ticker}. Retrying...")
+                if attempt == MAX_RETRIES:
+                    return None
+                time.sleep(RETRY_DELAY_SECONDS)
             elif e.code == 404:
-                logger.warning(f"No data for {ticker} on {date_str} (404)")
+                logger.warning(f"No data for {ticker} (404)")
                 return None
             else:
                 logger.error(f"HTTP error fetching {ticker}: {e.code} {e.reason}")
@@ -104,21 +114,20 @@ def calculate_percent_change(open_price, close_price):
 
 def get_most_recent_trading_day():
     """
-    Determine the most recent trading day.
-    If today is a weekend, step back to Friday.
+    Determine the most recent completed trading day.
+    Always uses the previous business day to ensure data availability
+    on Polygon.io free tier (which has a 1-day delay).
     """
     today = datetime.utcnow().date()
-
-    # If it's Monday before market close, use last Friday
-    # If it's weekend, use last Friday
-    if today.weekday() == 5:  # Saturday
-        today -= timedelta(days=1)
-    elif today.weekday() == 6:  # Sunday
-        today -= timedelta(days=2)
-    elif today.weekday() == 0:  # Monday — market data may not be ready yet
-        today -= timedelta(days=3)
-
-    return today.strftime("%Y-%m-%d")
+    
+    # Start from yesterday
+    day = today - timedelta(days=1)
+    
+    # Step back if we land on a weekend
+    while day.weekday() >= 5:  # 5=Saturday, 6=Sunday
+        day -= timedelta(days=1)
+    
+    return day.strftime("%Y-%m-%d")
 
 
 def handler(event, context):
